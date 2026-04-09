@@ -1,0 +1,188 @@
+:root {
+  --bg-top: #f6f0e2;
+  --bg-bottom: #dce7ef;
+  --surface: rgba(255, 255, 255, 0.72);
+  --border: rgba(26, 39, 56, 0.12);
+  --text-main: #1a2738;
+  --text-soft: #4b5f75;
+  --accent-oil: #154c79;
+  --accent-gas: #a0342a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Space Grotesk", sans-serif;
+  color: var(--text-main);
+  background: linear-gradient(140deg, var(--bg-top), var(--bg-bottom));
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  overflow-x: hidden;
+}
+
+.page-glow {
+  position: fixed;
+  width: 45vw;
+  height: 45vw;
+  border-radius: 50%;
+  filter: blur(40px);
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.page-glow-left {
+  left: -10vw;
+  top: -8vw;
+  background: radial-gradient(circle, #ffd27d 0%, transparent 70%);
+}
+
+.page-glow-right {
+  right: -12vw;
+  bottom: -10vw;
+  background: radial-gradient(circle, #78b4e2 0%, transparent 70%);
+}
+
+.dashboard {
+  width: min(900px, 100%);
+  background: var(--surface);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 1.75rem;
+  box-shadow: 0 24px 60px rgba(24, 36, 52, 0.15);
+  animation: fade-up 500ms ease-out;
+}
+
+.hero h1 {
+  margin: 0.35rem 0;
+  font-family: "Fraunces", serif;
+  font-size: clamp(1.8rem, 3vw, 2.7rem);
+  line-height: 1.15;
+}
+
+.kicker {
+  margin: 0;
+  color: var(--text-soft);
+  font-size: 0.9rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.subhead {
+  margin: 0;
+  color: var(--text-soft);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.price-card {
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 1rem 1.1rem;
+  transform: translateY(8px);
+  opacity: 0;
+  animation: card-in 550ms ease-out forwards;
+}
+
+#gas-card {
+  animation-delay: 120ms;
+}
+
+.label {
+  margin: 0;
+  color: var(--text-soft);
+  font-weight: 500;
+}
+
+.price {
+  margin: 0.4rem 0;
+  font-family: "Fraunces", serif;
+  font-size: clamp(1.9rem, 4vw, 2.8rem);
+  line-height: 1.05;
+}
+
+#oil-card .price {
+  color: var(--accent-oil);
+}
+
+#gas-card .price {
+  color: var(--accent-gas);
+}
+
+.meta {
+  margin: 0;
+  color: var(--text-soft);
+  font-size: 0.95rem;
+}
+
+.chart-wrap {
+  margin-top: 0.85rem;
+  height: 220px;
+  background: rgba(255, 255, 255, 0.48);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0.3rem 0.5rem;
+}
+
+.chart-wrap canvas {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.status-row {
+  margin-top: 1.2rem;
+  display: flex;
+  justify-content: space-between;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+  color: var(--text-soft);
+  font-size: 0.95rem;
+}
+
+@keyframes fade-up {
+  from {
+    transform: translateY(10px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes card-in {
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 720px) {
+  body {
+    padding: 1rem;
+  }
+
+  .dashboard {
+    border-radius: 18px;
+    padding: 1.1rem;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  .chart-wrap {
+    height: 200px;
+  }
+}

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Oil and Gasoline Price Checker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-glow page-glow-left" aria-hidden="true"></div>
+    <div class="page-glow page-glow-right" aria-hidden="true"></div>
+
+    <main class="dashboard">
+      <header class="hero">
+        <p class="kicker">Live Market Snapshot</p>
+        <h1>Oil and Gasoline Price Checker</h1>
+        <p class="subhead">
+          Pulling official market data and refreshing automatically every hour.
+        </p>
+      </header>
+
+      <section class="cards" aria-live="polite">
+        <article class="price-card" id="oil-card">
+          <p class="label">WTI Crude Oil</p>
+          <p class="price" id="oil-price">--</p>
+          <p class="meta" id="oil-date">Date: --</p>
+          <div class="chart-wrap">
+            <canvas id="oil-chart" aria-label="WTI crude oil trend chart" role="img"></canvas>
+          </div>
+        </article>
+
+        <article class="price-card" id="gas-card">
+          <p class="label">Gasoline</p>
+          <p class="price" id="gas-price">--</p>
+          <p class="meta" id="gas-date">Date: --</p>
+          <div class="chart-wrap">
+            <canvas id="gas-chart" aria-label="Gasoline trend chart" role="img"></canvas>
+          </div>
+        </article>
+      </section>
+
+      <footer class="status-row">
+        <p id="status">Loading latest prices...</p>
+        <p id="countdown">Next update in 1h 0m 0s</p>
+      </footer>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>

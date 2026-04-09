@@ -1,0 +1,13 @@
+{
+  "name": "oil-gas-price-checker",
+  "version": "1.0.0",
+  "description": "Web app that shows latest oil and gasoline prices and refreshes every minute.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}
